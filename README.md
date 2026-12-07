@@ -8,6 +8,31 @@
 UmBERTo is a Roberta-based Language Model trained on large Italian Corpora.
 This implementation is based on Facebook Research AI code (https://github.com/pytorch/fairseq)
 
+# UmBERTo v2 (4k context)
+
+UmBERTo v2 is a continued pretraining of `umberto-commoncrawl-cased-v1` to a 4,096-token context with Whole Word Masking, licensed CC BY-NC.
+
+| Model | CONTEXT | HUGGINGFACE |
+| ------ | ------ | --- |
+| `umberto-commoncrawl-cased-v2` | 4,096 | [Link](https://huggingface.co/Musixmatch/umberto-commoncrawl-cased-v2) |
+| `umberto-commoncrawl-cased-v2-512` | 512 | [Link](https://huggingface.co/Musixmatch/umberto-commoncrawl-cased-v2-512) |
+
+CPU fill-mask container: [Link](https://huggingface.co/containers/Musixmatch/umberto-commoncrawl-cased-v2)
+```bash
+docker pull cr.hf.co/musixmatch/umberto-commoncrawl-cased-v2:latest
+```
+
+| Model | Task | Score |
+| ------ | ------ | ------ |
+| `umberto-commoncrawl-cased-v1` | POS — UD Italian-ISDT (v2 fine-tuning protocol) | **98.7 acc** |
+| `umberto-commoncrawl-cased-v2` | NER — WikiNEuRal-it | **95.8 F1** |
+| `umberto-commoncrawl-cased-v2` | POS — UD Italian-ISDT (v2 fine-tuning protocol) | **98.7 acc** |
+| `umberto-commoncrawl-cased-v2` | Doc classification — MultiEURLEX-it (4,096 tokens) | **74.9 micro-F1** |
+| `umberto-commoncrawl-cased-v2-512` | NER — WikiNEuRal-it | **95.8 F1** |
+| `umberto-commoncrawl-cased-v2-512` | POS — UD Italian-ISDT (v2 fine-tuning protocol) | **98.7 acc** |
+
+The v1 and v2 POS rows above were run under the same fine-tuning protocol; v1's 98.9 (Results section below) comes from the original 2020 setup.
+
 # Description
 
 UmBERTo inherits from RoBERTa base model architecture which improves the initial BERT by identifying key hyperparameters for better results.
@@ -222,6 +247,17 @@ Cite this work with:
   publisher = {GitHub},
   journal = {GitHub repository},
   howpublished = {\url{https://github.com/musixmatchresearch/umberto}}
+}
+```
+
+Cite UmBERTo v2 with:
+```bibtex
+@misc{musixmatch-2026-umberto-v2,
+  author = {Loreto Parisi},
+  title = {UmBERTo v2: a 4k-context Italian Language Model with Whole Word Masking},
+  year = {2026},
+  publisher = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/Musixmatch/umberto-commoncrawl-cased-v2}}
 }
 ```
 
